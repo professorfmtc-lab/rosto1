@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Geográfica — Aulas</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #1c2430;
+            --border: #30363d;
+            --accent: #4fc3a1; /* Verde Bioma */
+            --accent2: #f0a500; /* Amarelo Floresta */
+            --accent-savana: #e27d60; /* Laranja Terra */
+            --accent-estepe: #c2b280; /* Dourado Areia */
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- ECRÃ INICIAL / MENU --- */
+        #menu-inicial {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            background: radial-gradient(circle at center, #1c2430 0%, #0d1117 100%);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .container-botoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 650px;
+            justify-content: center;
+        }
+
+        .btn-aula {
+            background: var(--surface);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Hover states */
+        .btn-biomas:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79, 195, 161, 0.2); }
+        .btn-floresta:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-5px); box-shadow: 0 8px 25px rgba(240, 165, 0, 0.2); }
+        .btn-savana:hover { border-color: var(--accent-savana); color: var(--accent-savana); transform: translateY(-5px); box-shadow: 0 8px 25px rgba(226, 125, 96, 0.2); }
+        .btn-estepe:hover { border-color: var(--accent-estepe); color: var(--accent-estepe); transform: translateY(-5px); box-shadow: 0 8px 25px rgba(194, 178, 128, 0.2); }
+
+        /* --- ECRÃ DE CONTEÚDO --- */
+        #ecra-aula {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+        }
+
+        .barra-navegacao {
+            background: var(--surface);
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .btn-voltar {
+            background: #e06c75;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-voltar:hover { background: #f85149; }
+
+        .titulo-aula-ativa {
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        iframe {
+            flex-grow: 1;
+            border: none;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Principal -->
+    <div id="menu-inicial">
+        <h1>Exploração Geográfica</h1>
+        <p class="subtitle">Escolha um ecossistema para explorar</p>
+        
+        <div class="container-botoes">
+            <button class="btn-aula btn-biomas" onclick="abrirAula('https://relaxed-gelato-c17675.netlify.app/', 'Módulo: Biomas')">
+                🌳 Biomas
+            </button>
+
+            <button class="btn-aula btn-floresta" onclick="abrirAula('https://timely-baklava-425136.netlify.app/', 'Módulo: Floresta Equatorial')">
+                🌿 Floresta Equatorial
+            </button>
+
+            <button class="btn-aula btn-savana" onclick="abrirAula('https://professorfmtc-lab.github.io/savana/', 'Módulo: Savana')">
+                🦒 Savana
+            </button>
+
+            <button class="btn-aula btn-estepe" onclick="abrirAula('https://professorfmtc-lab.github.io/estepe/', 'Módulo: Estepe')">
+                🌾 Estepe
+            </button>
+        </div>
+    </div>
+
+    <!-- Ecrã da Aula -->
+    <div id="ecra-aula">
+        <div class="barra-navegacao">
+            <button class="btn-voltar" onclick="voltarAoMenu()">← Sair</button>
+            <span id="nome-aula" class="titulo-aula-ativa"></span>
+            <div style="width: 80px;"></div> 
+        </div>
+        <iframe id="frame-conteudo" src="" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        const menu = document.getElementById('menu-inicial');
+        const aulaEcra = document.getElementById('ecra-aula');
+        const frame = document.getElementById('frame-conteudo');
+        const labelAula = document.getElementById('nome-aula');
+
+        function abrirAula(url, titulo) {
+            menu.style.display = 'none';
+            aulaEcra.style.display = 'flex';
+            labelAula.innerText = titulo;
+            frame.src = url;
+        }
+
+        function voltarAoMenu() {
+            aulaEcra.style.display = 'none';
+            menu.style.display = 'flex';
+            frame.src = "";
+            labelAula.innerText = "";
+        }
+    </script>
+
+</body>
+</html>
